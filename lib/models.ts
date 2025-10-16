@@ -25,7 +25,7 @@ export interface LLMModel {
 
 // Token calculation functions
 const defaultTokenCalc = (text: string) => Math.ceil(text.length / 4);
-const claudeTokenCalc = (text: string) => Math.ceil(text.length / 3.8);
+const claudeTokenCalc = (text: string) => Math.ceil(text.length / 3.5); // Official Anthropic spec: 1 token ≈ 3.5 chars
 const llamaTokenCalc = (text: string) => Math.ceil(text.length / 3.8);
 const cohereTokenCalc = (text: string) => {
   // Cohere: 1 word ≈ 2-3 tokens
@@ -274,6 +274,54 @@ export const ALL_MODELS: LLMModel[] = [
     pricing: { input: 0.25, output: 1.25 },
     calculateTokens: claudeTokenCalc,
     features: ['Batch: $0.125/$0.625', 'Cache: $0.30/$0.03'],
+    color: 'purple',
+    realChatLimit: 159000 // Same Claude.ai interface
+  },
+  {
+    id: 'claude-sonnet-4-5-20250929',
+    name: 'Claude Sonnet 4.5',
+    provider: 'Anthropic',
+    type: 'Proprietär',
+    category: 'flagship',
+    contextWindow: 200000,
+    maxOutput: 64000,
+    description: 'Bestes Modell für komplexe Agenten und Programmierung',
+    releaseDate: '2025-09',
+    pricing: { input: 3.0, output: 15.0 },
+    calculateTokens: claudeTokenCalc,
+    features: ['Batch: 50% Rabatt', 'Prompt Caching', '1M Kontext Beta verfügbar'],
+    color: 'purple',
+    realChatLimit: 159000 // Same Claude.ai interface
+  },
+  {
+    id: 'claude-opus-4-1-20250805',
+    name: 'Claude Opus 4.1',
+    provider: 'Anthropic',
+    type: 'Proprietär',
+    category: 'flagship',
+    contextWindow: 200000,
+    maxOutput: 32000,
+    description: 'Außergewöhnliches Modell für spezialisierte komplexe Aufgaben',
+    releaseDate: '2025-08',
+    pricing: { input: 15.0, output: 75.0 },
+    calculateTokens: claudeTokenCalc,
+    features: ['Batch: 50% Rabatt', 'Prompt Caching', 'Überlegene Argumentationsfähigkeiten'],
+    color: 'purple',
+    realChatLimit: 159000 // Same Claude.ai interface
+  },
+  {
+    id: 'claude-haiku-4-5-20251001',
+    name: 'Claude Haiku 4.5',
+    provider: 'Anthropic',
+    type: 'Proprietär',
+    category: 'lite',
+    contextWindow: 200000,
+    maxOutput: 64000,
+    description: 'Schnellstes und intelligentestes Haiku-Modell',
+    releaseDate: '2025-10',
+    pricing: { input: 0.80, output: 4.0 },
+    calculateTokens: claudeTokenCalc,
+    features: ['Höchste Geschwindigkeit', 'Prompt Caching', '1M Kontext Beta verfügbar'],
     color: 'purple',
     realChatLimit: 159000 // Same Claude.ai interface
   },
